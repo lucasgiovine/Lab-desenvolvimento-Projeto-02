@@ -5,6 +5,7 @@ import { ContratanteModule } from './contratante/contratante.module';
 import { AuthModule } from './auth/auth.module';
 import { AluguelModule } from './aluguel/aluguel.module';
 import { PrismaModule } from './prisma/prisma.module';
+import { HealthModule } from './health/health.module';
 
 
 @Module({
@@ -17,6 +18,7 @@ import { PrismaModule } from './prisma/prisma.module';
     AuthModule,
     AluguelModule,
     PrismaModule,
+    HealthModule,
   ],
   controllers: [],
   providers: [],

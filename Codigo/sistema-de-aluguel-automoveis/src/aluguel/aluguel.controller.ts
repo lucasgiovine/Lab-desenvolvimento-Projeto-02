@@ -1,4 +1,4 @@
-import { Body, Controller, Delete, Get, Param, Post, Put } from '@nestjs/common';
+import { Body, Controller, Delete, Get, Param, ParseIntPipe, Post, Put } from '@nestjs/common';
 import { AluguelService } from './aluguel.service';
 import { AluguelDto } from './dto/aluguel.dto';
 
@@ -13,7 +13,7 @@ export class AluguelController {
     }
 
     @Get('buscarAluguel/:id')
-    async findAluguelById(@Param('id') id: number) {
+    async findAluguelById(@Param('id', ParseIntPipe) id: number) {
         return await this.aluguelService.findAluguelById(id);
     }
 
@@ -23,12 +23,12 @@ export class AluguelController {
     }
 
     @Put('editarAluguel/:id')
-    async updateAluguel(@Param('id') id: number, @Body() dto: AluguelDto) {
+    async updateAluguel(@Param('id', ParseIntPipe) id: number, @Body() dto: AluguelDto) {
         return await this.aluguelService.updateAluguel(id, dto);
     }
 
     @Delete('excluirAluguel/:id')
-    async deleteAluguel(@Param('id') id: number) {
+    async deleteAluguel(@Param('id', ParseIntPipe) id: number) {
         return await this.aluguelService.deleteAluguel(id);
     }
 

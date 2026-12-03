@@ -1,4 +1,4 @@
-import { Body, Controller, Delete, Get, Param, Post, Put } from '@nestjs/common';
+import { Body, Controller, Delete, Get, Param, ParseIntPipe, Post, Put } from '@nestjs/common';
 import { AutomovelService } from './automovel.service';
 import { AutomovelDto } from './dto/automovel.dto';
 
@@ -18,12 +18,12 @@ export class AutomovelController {
     }
 
     @Get('buscarAutomovelComAluguel/:id')
-    async findAutomovelByIdComAluguel(@Param('id') id: number) {
+    async findAutomovelByIdComAluguel(@Param('id', ParseIntPipe) id: number) {
         return await this.automovelService.findAutomovelByIdComAluguel(id);
     }
 
     @Get('buscarAutomovelSemAluguel/:id')
-    async findAutomovelById(@Param('id') id: number) {
+    async findAutomovelById(@Param('id', ParseIntPipe) id: number) {
         return await this.automovelService.findAutomovelById(id);
     }
 
@@ -33,12 +33,12 @@ export class AutomovelController {
     }
 
     @Put('editarAutomovel/:id')
-    async updateAutomovel(@Param('id') id: number, @Body() dto: AutomovelDto) {
+    async updateAutomovel(@Param('id', ParseIntPipe) id: number, @Body() dto: AutomovelDto) {
         return await this.automovelService.updateAutomovel(id, dto);
     }
 
     @Delete('excluirAutomovel/:id')
-    async deleteAutomovel(@Param('id') id: number) {
+    async deleteAutomovel(@Param('id', ParseIntPipe) id: number) {
         return await this.automovelService.deleteAutomovel(id);
     }
 

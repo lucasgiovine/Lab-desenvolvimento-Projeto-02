@@ -48,7 +48,7 @@ export class AuthService {
         if (!usuario) {
             throw new ForbiddenException('invalid credentials');
         }
-        const match = argon.verify(usuario.senha, dto.senha);
+        const match = await argon.verify(usuario.senha, dto.senha);
         if (!match) {
             throw new ForbiddenException('invalid credentials');
         }

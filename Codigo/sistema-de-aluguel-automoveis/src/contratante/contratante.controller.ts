@@ -1,4 +1,4 @@
-import { Body, Controller, Delete, Get, Param, Post, Put } from '@nestjs/common';
+import { Body, Controller, Delete, Get, Param, ParseIntPipe, Post, Put } from '@nestjs/common';
 import { ContratanteService } from './contratante.service';
 import { get } from 'http';
 import { ContratanteDto } from './dto/contratante.dto';
@@ -18,13 +18,13 @@ export class ContratanteController {
     }
 
     @Get('buscarContratanteESeusAlugueis/:id')
-    async findContratanteByIdComAluguel(@Param('id') id: number) {
+    async findContratanteByIdComAluguel(@Param('id', ParseIntPipe) id: number) {
         return await this.contratanteService.findContratanteByIdComAluguel(id);
     }
 
 
     @Get('buscarContratanteSemAluguel/:id')
-    async findContratanteByIdSemAluguel(@Param('id') id: number) {
+    async findContratanteByIdSemAluguel(@Param('id', ParseIntPipe) id: number) {
         return await this.contratanteService.findContratanteByIdSemAluguel(id);
     }
 
@@ -34,12 +34,12 @@ export class ContratanteController {
     }
 
     @Put('editarContratante/:id')
-    async updateContratante(@Param('id') id: number, @Body() dto: ContratanteDto) {
+    async updateContratante(@Param('id', ParseIntPipe) id: number, @Body() dto: ContratanteDto) {
         return await this.contratanteService.updateContratante(id, dto);
     }
 
     @Delete('excluirContratante/:id')
-    async deleteContratante(@Param('id') id: number) {
+    async deleteContratante(@Param('id', ParseIntPipe) id: number) {
         return await this.contratanteService.deleteContratante(id);
     }
 

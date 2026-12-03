@@ -24,14 +24,15 @@ CREATE TABLE `Contratante` (
 ) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 
 -- CreateTable
-CREATE TABLE `Alugueis` (
+CREATE TABLE `Aluguel` (
     `id` INTEGER NOT NULL AUTO_INCREMENT,
     `dataInicio` DATETIME(3) NOT NULL,
     `dataFim` DATETIME(3) NOT NULL,
-    `numroRegistro` VARCHAR(191) NOT NULL,
+    `numeroRegistro` VARCHAR(191) NOT NULL,
     `automovelId` INTEGER NOT NULL,
     `contratanteId` INTEGER NOT NULL,
 
+    UNIQUE INDEX `Aluguel_numeroRegistro_key`(`numeroRegistro`),
     PRIMARY KEY (`id`)
 ) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 
@@ -50,7 +51,8 @@ CREATE TABLE `Automovel` (
 ) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 
 -- AddForeignKey
-ALTER TABLE `Alugueis` ADD CONSTRAINT `Alugueis_automovelId_fkey` FOREIGN KEY (`automovelId`) REFERENCES `Automovel`(`id`) ON DELETE RESTRICT ON UPDATE CASCADE;
+ALTER TABLE `Aluguel` ADD CONSTRAINT `Aluguel_automovelId_fkey` FOREIGN KEY (`automovelId`) REFERENCES `Automovel`(`id`) ON DELETE RESTRICT ON UPDATE CASCADE;
 
 -- AddForeignKey
-ALTER TABLE `Alugueis` ADD CONSTRAINT `Alugueis_contratanteId_fkey` FOREIGN KEY (`contratanteId`) REFERENCES `Contratante`(`id`) ON DELETE RESTRICT ON UPDATE CASCADE;
+ALTER TABLE `Aluguel` ADD CONSTRAINT `Aluguel_contratanteId_fkey` FOREIGN KEY (`contratanteId`) REFERENCES `Contratante`(`id`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
