@@ -4,6 +4,6 @@ import { ContratanteController } from './contratante.controller';
 
 @Module({
   providers: [ContratanteService],
-  controllers: [ContratanteController]
+  controllers: [ContratanteController],
 })
 export class ContratanteModule {}

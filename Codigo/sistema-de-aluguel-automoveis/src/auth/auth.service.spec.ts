@@ -25,15 +25,14 @@ describe('AuthService (unidade)', () => {
     const config = {
       get: jest.fn().mockReturnValue('segredo-de-teste'),
     } as unknown as ConfigService;
-    service = new AuthService(
-      prisma as unknown as PrismaService,
-      jwt,
-      config,
-    );
+    service = new AuthService(prisma as unknown as PrismaService, jwt, config);
   });
 
   it('salva a senha como hash, nunca em texto puro', async () => {
-    prisma.usuario.create.mockImplementation(({ data }) => ({ id: 1, ...data }));
+    prisma.usuario.create.mockImplementation(({ data }) => ({
+      id: 1,
+      ...data,
+    }));
 
     await service.register(dto);
 
@@ -86,8 +85,6 @@ describe('AuthService (unidade)', () => {
   it('recusa login de email não cadastrado', async () => {
     prisma.usuario.findUnique.mockResolvedValue(null);
 
-    await expect(service.login(dto)).rejects.toBeInstanceOf(
-      ForbiddenException,
-    );
+    await expect(service.login(dto)).rejects.toBeInstanceOf(ForbiddenException);
   });
 });

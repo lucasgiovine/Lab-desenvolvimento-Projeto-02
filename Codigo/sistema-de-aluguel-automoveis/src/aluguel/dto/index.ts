@@ -1,1 +1,1 @@
-export * from "./aluguel.dto";
+export * from './aluguel.dto';

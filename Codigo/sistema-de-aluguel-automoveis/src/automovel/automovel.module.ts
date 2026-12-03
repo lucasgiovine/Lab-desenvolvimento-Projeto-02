@@ -4,6 +4,6 @@ import { AutomovelController } from './automovel.controller';
 
 @Module({
   providers: [AutomovelService],
-  controllers: [AutomovelController]
+  controllers: [AutomovelController],
 })
 export class AutomovelModule {}

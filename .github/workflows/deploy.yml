@@ -1,0 +1,81 @@
+name: Deploy
+
+# A cada push na main (inclusive o merge de um PR): gera o build, copia para o
+# servidor de produção e reinicia a API. Os testes já rodaram no PR.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch: # permite disparar manualmente pela aba Actions
+
+# Nunca faz dois deploys ao mesmo tempo.
+concurrency:
+  group: deploy-producao
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    working-directory: Codigo/sistema-de-aluguel-automoveis
+
+jobs:
+  deploy:
+    name: Build e deploy
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    # Só roda depois que o servidor estiver cadastrado nas variáveis do repositório.
+    if: vars.SERVER_HOST != ''
+    environment:
+      name: producao
+      url: http://${{ vars.SERVER_HOST }}:3000/health
+
+    steps:
+      - name: Baixar o código
+        uses: actions/checkout@v5
+
+      - name: Instalar Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: Codigo/sistema-de-aluguel-automoveis/package-lock.json
+
+      - name: Instalar dependências
+        run: npm ci
+
+      - name: Build
+        run: npm run build
+
+      - name: Empacotar o build
+        run: tar -czf release.tgz dist prisma package.json package-lock.json
+
+      - name: Configurar acesso SSH ao servidor
+        env:
+          SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+          SERVER_HOST: ${{ vars.SERVER_HOST }}
+        run: |
+          mkdir -p ~/.ssh
+          echo "$SSH_PRIVATE_KEY" > ~/.ssh/id_deploy
+          chmod 600 ~/.ssh/id_deploy
+          ssh-keyscan -H "$SERVER_HOST" >> ~/.ssh/known_hosts
+
+      - name: Copiar o build para o servidor
+        run: scp -i ~/.ssh/id_deploy release.tgz "${{ vars.SERVER_USER }}@${{ vars.SERVER_HOST }}:~/aluguel-api/release.tgz"
+
+      - name: Instalar e reiniciar a API no servidor
+        run: ssh -i ~/.ssh/id_deploy "${{ vars.SERVER_USER }}@${{ vars.SERVER_HOST }}" "bash -s -- ${{ github.sha }}" < deploy/deploy.sh
+
+      - name: Conferir se a nova versão está no ar
+        run: |
+          for i in $(seq 1 20); do
+            RESPOSTA=$(curl -sf "http://${{ vars.SERVER_HOST }}:3000/health" || true)
+            if echo "$RESPOSTA" | grep -q "${{ github.sha }}"; then
+              echo "$RESPOSTA"
+              echo "Deploy concluído."
+              exit 0
+            fi
+            sleep 3
+          done
+          echo "A API não respondeu com a versão nova. Veja no servidor: sudo journalctl -u aluguel-api -n 50"
+          exit 1

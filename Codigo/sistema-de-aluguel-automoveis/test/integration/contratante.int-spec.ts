@@ -44,7 +44,8 @@ describe('/contratante (integração)', () => {
   });
 
   it('exige todos os campos obrigatórios (400)', async () => {
-    const { profissao, ...semProfissao } = contratante;
+    // profissao undefined some do JSON enviado, simulando o campo ausente
+    const semProfissao = { ...contratante, profissao: undefined };
 
     await request(app.getHttpServer())
       .post('/contratante/cadastrarContratante')

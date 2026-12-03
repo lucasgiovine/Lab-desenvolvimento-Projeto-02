@@ -1,7 +1,7 @@
 name: CI - Pull Request
 
 # Validação de todo Pull Request aberto contra a main, antes do merge:
-# compila o projeto e roda os testes de unidade e de integração.
+# lint, compilação e testes de unidade e de integração.
 on:
   pull_request:
     branches: [main]
@@ -56,6 +56,9 @@ jobs:
 
       - name: Instalar dependências
         run: npm ci
+
+      - name: Lint (ESLint + Prettier)
+        run: npm run lint:check
 
       - name: Build
         run: npm run build

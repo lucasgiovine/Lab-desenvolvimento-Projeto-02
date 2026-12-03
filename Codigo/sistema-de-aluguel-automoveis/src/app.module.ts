@@ -7,11 +7,10 @@ import { AluguelModule } from './aluguel/aluguel.module';
 import { PrismaModule } from './prisma/prisma.module';
 import { HealthModule } from './health/health.module';
 
-
 @Module({
   imports: [
     ConfigModule.forRoot({
-      isGlobal: true
+      isGlobal: true,
     }),
     ContratanteModule,
     AutomovelModule,
@@ -23,4 +22,4 @@ import { HealthModule } from './health/health.module';
   controllers: [],
   providers: [],
 })
-export class AppModule { }
+export class AppModule {}

@@ -1,0 +1,2 @@
+# Scripts shell rodam no Linux: sempre com quebra de linha LF, mesmo no Windows.
+*.sh text eol=lf

@@ -116,7 +116,10 @@ describe('Aceitação (não funcional): disponibilidade e desempenho', () => {
 
   it('a listagem de automóveis responde em menos de 1 segundo', async () => {
     const inicio = performance.now();
-    const { status } = await chamarApi('GET', '/automovel/buscarAutomoveisSemAlugueis');
+    const { status } = await chamarApi(
+      'GET',
+      '/automovel/buscarAutomoveisSemAlugueis',
+    );
     const duracaoMs = performance.now() - inicio;
 
     expect(status).toBe(200);

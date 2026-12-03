@@ -4,6 +4,6 @@ import { AluguelController } from './aluguel.controller';
 
 @Module({
   providers: [AluguelService],
-  controllers: [AluguelController]
+  controllers: [AluguelController],
 })
 export class AluguelModule {}

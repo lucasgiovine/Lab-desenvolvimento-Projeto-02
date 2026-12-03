@@ -1,24 +1,18 @@
-import { IsNotEmpty } from "class-validator";
+import { IsNotEmpty } from 'class-validator';
 
 export class AluguelDto {
+  @IsNotEmpty()
+  dataInicio: Date;
 
+  @IsNotEmpty()
+  dataFim: Date;
 
-    @IsNotEmpty()
-    dataInicio: Date;
+  @IsNotEmpty()
+  numeroRegistro: string;
 
-    @IsNotEmpty()
-    dataFim: Date;
+  @IsNotEmpty()
+  automovelId: number;
 
-    @IsNotEmpty()
-    numeroRegistro: string;
-
-    @IsNotEmpty()
-    automovelId: number;
-
-    @IsNotEmpty()
-    contratanteId: number;
-
-
-
-
+  @IsNotEmpty()
+  contratanteId: number;
 }
